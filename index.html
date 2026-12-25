@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eudomar Briceño | Diseño Gráfico, Branding y Producción Audiovisual</title>
+<meta name="description" content="Eudomar Briceño, diseñador gráfico, productor audiovisual y estratega digital con más de 12 años de experiencia en Venezuela y Latinoamérica.">
+<style>
+  :root{
+    --azul:#1229A8;
+    --azul-claro:#2F3BB5;
+    --menta:#00D6AE;
+    --blanco:#FFFFFF;
+    --texto:#1B1F3B;
+    --gris:#5B6078;
+    --fondo:#F5F7FC;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--texto);line-height:1.6;background:var(--blanco)}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .container{width:min(1100px,92%);margin:0 auto}
+  section{padding:80px 0}
+  h1,h2,h3{line-height:1.2;font-weight:800}
+  h2{font-size:2rem;color:var(--azul);margin-bottom:12px}
+  .kicker{display:inline-block;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--menta);font-weight:700;margin-bottom:10px}
+  .lead{color:var(--gris);max-width:720px;margin-bottom:40px}
+  .btn{display:inline-block;padding:14px 26px;border-radius:999px;font-weight:700;text-decoration:none;transition:transform .2s,background .2s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{background:var(--menta);color:var(--azul)}
+  .btn-secondary{border:2px solid var(--blanco);color:var(--blanco)}
+  .btn-azul{background:var(--azul);color:var(--blanco)}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:50;background:var(--azul);color:var(--blanco)}
+  header .container{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+  .logo{font-weight:800;font-size:1.1rem;text-decoration:none;color:var(--blanco)}
+  nav a{color:var(--blanco);text-decoration:none;margin-left:22px;font-size:.95rem;opacity:.9}
+  nav a:hover{opacity:1;color:var(--menta)}
+
+  /* Hero */
+  .hero{background:var(--blanco);color:var(--texto);padding:90px 0 60px;overflow:hidden}
+  .hero .container{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;min-height:620px}
+  .hero-texto{position:relative;z-index:2}
+  .hero h1{font-size:2.8rem;margin-bottom:18px;color:var(--azul)}
+  .hero p{font-size:1.1rem;color:var(--gris);margin-bottom:30px}
+  .hero .botones{display:flex;gap:14px;flex-wrap:wrap}
+  .hero .btn-secondary{border-color:var(--azul);color:var(--azul)}
+  .hero .kicker{color:var(--menta)}
+  .hero-visual{position:relative;height:620px}
+  /* Capas del banner: entran de derecha a izquierda */
+  .hero-fondo,.hero-persona{position:absolute;opacity:0;animation:entraDerecha 1.2s cubic-bezier(.2,.7,.2,1) forwards}
+  .hero-fondo{right:-12%;top:0;width:118%;height:auto;animation-delay:.1s}
+  .hero-persona{right:4%;bottom:0;height:92%;width:auto;animation-delay:.45s}
+  @keyframes entraDerecha{
+    from{opacity:0;translate:120px 0}
+    to{opacity:1;translate:0 0}
+  }
+  .etiquetas{margin-top:22px;font-size:.85rem;letter-spacing:.08em;color:var(--gris)}
+
+  /* Servicios */
+  .servicios{background:var(--fondo)}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .card{background:var(--blanco);border-radius:18px;padding:30px;box-shadow:0 6px 24px rgba(18,41,168,.08);display:flex;flex-direction:column}
+  .card .num{font-size:2.2rem;font-weight:800;color:var(--menta);margin-bottom:6px}
+  .card h3{color:var(--azul);font-size:1.25rem;margin-bottom:12px}
+  .card p{color:var(--gris);font-size:.95rem;margin-bottom:12px}
+  .card ul{padding-left:18px;color:var(--gris);font-size:.93rem;margin-bottom:18px}
+  .card .cta{margin-top:auto;color:var(--azul);font-weight:700;text-decoration:none}
+
+  /* Metodología */
+  .pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:paso}
+  .paso{border-left:4px solid var(--menta);padding:14px 18px;background:var(--fondo);border-radius:0 14px 14px 0}
+  .paso strong{color:var(--azul);display:block;margin-bottom:6px}
+  .paso span{color:var(--gris);font-size:.95rem}
+
+  /* Sobre mí */
+  .sobre{background:linear-gradient(135deg,var(--azul) 0%,var(--menta) 100%);color:var(--blanco)}
+  .sobre h2{color:var(--blanco)}
+  .sobre .container{display:grid;grid-template-columns:.85fr 1.15fr;gap:50px;align-items:center}
+  .sobre .foto{border-radius:20px;overflow:hidden;border:4px solid var(--menta)}
+  .sobre p{opacity:.92;margin-bottom:16px}
+  .clientes{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .clientes span{background:rgba(255,255,255,.12);padding:6px 14px;border-radius:999px;font-size:.88rem}
+
+  /* Portafolio */
+  .filtros{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:34px}
+  .filtros button{border:2px solid var(--azul);background:var(--blanco);color:var(--azul);padding:8px 18px;border-radius:999px;cursor:pointer;font-weight:600}
+  .filtros button.activo,.filtros button:hover{background:var(--azul);color:var(--blanco)}
+  .casos{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .caso{border-radius:18px;overflow:hidden;background:var(--fondo);border:1px solid #E3E7F5}
+  .caso .imagen{height:220px;overflow:hidden;background:var(--azul)}
+  .caso .imagen img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .caso:hover .imagen img{transform:scale(1.04)}
+  .caso .cuerpo{padding:22px}
+  .caso .etiqueta{font-size:.75rem;color:var(--menta);font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+  .caso h3{color:var(--azul);font-size:1.15rem;margin:6px 0 12px}
+  .caso p{font-size:.92rem;color:var(--gris);margin-bottom:8px}
+  .caso p b{color:var(--texto)}
+  .caso-cta{margin-top:40px;text-align:center;color:var(--gris)}
+  .caso-cta a{color:var(--azul);font-weight:700}
+  .btn-ver{display:inline-block;margin-top:8px;padding:10px 20px;border-radius:999px;background:var(--azul);color:var(--blanco);font-weight:700;font-size:.9rem;text-decoration:none;transition:background .2s}
+  .btn-ver:hover{background:var(--menta);color:var(--azul)}
+  .btn-todos{display:inline-block;padding:14px 28px;border-radius:999px;background:var(--menta);color:var(--azul);font-weight:700;text-decoration:none;margin-top:10px}
+  .btn-todos:hover{transform:translateY(-2px)}
+  .portfolio-cta{text-align:center;margin-top:44px}
+
+  /* FAQ */
+  .faq{background:var(--fondo)}
+  details{background:var(--blanco);border-radius:14px;padding:18px 22px;margin-bottom:12px;box-shadow:0 4px 14px rgba(18,41,168,.06)}
+  summary{cursor:pointer;font-weight:700;color:var(--azul)}
+  details p{margin-top:10px;color:var(--gris)}
+
+  /* Contacto */
+  .contacto .container{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:start}
+  .contacto p{color:var(--gris);margin-bottom:14px}
+  form{background:var(--fondo);padding:32px;border-radius:20px;display:grid;gap:16px}
+  label{font-weight:600;font-size:.92rem;display:block;margin-bottom:6px}
+  input,select,textarea{width:100%;padding:12px 14px;border:1px solid #D5DAEB;border-radius:10px;font:inherit;background:var(--blanco)}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--menta);border-color:var(--menta)}
+  textarea{min-height:110px;resize:vertical}
+  .checks{display:grid;gap:8px;font-size:.93rem}
+  .checks label{font-weight:500;display:flex;gap:8px;align-items:center;margin:0}
+  .privacidad{font-size:.82rem;color:var(--gris);text-align:center}
+  .formulario-google{background:var(--fondo);padding:20px;border-radius:20px}
+  .formulario-google .privacidad{margin-top:12px}
+  .calendario{background:var(--blanco);border-radius:18px;padding:12px;box-shadow:0 6px 24px rgba(18,41,168,.08);overflow:hidden}
+
+  /* Footer */
+  footer{background:var(--azul);color:var(--blanco);padding:50px 0 30px}
+  footer .container{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:center}
+  footer .enlaces a{color:var(--blanco);text-decoration:none;margin-left:18px;opacity:.9}
+  footer .enlaces a:hover{color:var(--menta)}
+  .flotante{position:fixed;right:20px;bottom:20px;z-index:60;background:#25D366;color:#fff;padding:14px 20px;border-radius:999px;font-weight:700;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  .copy{text-align:center;font-size:.85rem;opacity:.7;margin-top:30px}
+
+  @media (max-width:860px){
+    .hero .container,.sobre .container,.contacto .container{grid-template-columns:1fr}
+    .grid-3,.pasos,.casos{grid-template-columns:1fr}
+    nav{display:none}
+    .hero .container{min-height:0}
+    .hero-visual{height:420px}
+    .hero h1{font-size:2.1rem}
+    section{padding:60px 0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <a href="#inicio" class="logo"><img src="img/logo-blanco.png" alt="Eudomar Designer" style="height:56px;width:auto"></a>
+    <nav>
+      <a href="#servicios">Servicios</a>
+      <a href="#portafolio">Portafolio</a>
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#faq">Preguntas</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="container">
+    <div class="hero-texto">
+      <span class="kicker">Brand • Social Media • Corporativo</span>
+      <h1>Transformo ideas en marcas memorables y contenido audiovisual que vende.</h1>
+      <p>Soy Eudomar Briceño, diseñador gráfico, productor audiovisual y estratega digital con más de 12 años de experiencia. Ayudo a empresas, instituciones, comercios y marcas personales en Venezuela y Latinoamérica a proyectar autoridad visual y convertir audiencia en clientes reales.</p>
+      <div class="botones">
+        <a class="btn btn-primary" href="https://calendar.app.google/hYE93YwBdEJMFawG7" target="_blank" rel="noopener">Agendar asesoría gratuita</a>
+        <a class="btn btn-secondary" href="#portafolio">Ver portafolio de proyectos</a>
+      </div>
+      <p class="etiquetas">@eudomardesigner</p>
+    </div>
+    <div class="hero-visual" aria-hidden="false">
+      <img class="hero-fondo" src="img/fondo-color.png" alt="">
+      <img class="hero-persona" src="img/persona.png" alt="Eudomar Briceño, diseñador gráfico">
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section class="servicios" id="servicios">
+  <div class="container">
+    <span class="kicker">Servicios</span>
+    <h2>Tres pilares para tu marca</h2>
+    <p class="lead">Una buena identidad visual define tu negocio, crea un lazo emocional con tu público y te diferencia al instante de la competencia.</p>
+    <div class="grid-3">
+      <div class="card">
+        <div class="num">01</div>
+        <h3>Identidad Visual &amp; Branding</h3>
+        <p>Una buena identidad visual define tu negocio y te diferencia al instante de la competencia.</p>
+        <ul>
+          <li>Creación de logotipo (3 propuestas iniciales)</li>
+          <li>Entorno cromático y tipográfico</li>
+          <li>Zonas de protección, versiones responsive y monocromáticas</li>
+          <li>Usos prohibidos y aplicación en uniformes</li>
+          <li>Kits gráficos para redes sociales</li>
+        </ul>
+        <p><b>Entregables:</b> Manual de Identidad en PDF, archivos vectoriales editables, PNG y avatares listos para usar.</p>
+        <a class="cta" href="#contacto">Cotizar mi Identidad Visual →</a>
+      </div>
+      <div class="card">
+        <div class="num">02</div>
+        <h3>Producción Audiovisual &amp; Reels</h3>
+        <p>Contenido vertical de alto impacto para Instagram, TikTok y Facebook, diseñado para captar atención en los primeros 3 segundos.</p>
+        <ul>
+          <li>Guion comercial y conceptualización</li>
+          <li>Grabación profesional en sitio</li>
+          <li>Edición dinámica con estándares cinematográficos</li>
+          <li>Paquetes mensuales (3, 5 u 8+ Reels) o jornadas intensivas</li>
+        </ul>
+        <a class="cta" href="#contacto">Ver planes audiovisuales →</a>
+      </div>
+      <div class="card">
+        <div class="num">03</div>
+        <h3>Estrategia Digital, Web &amp; Asesoría</h3>
+        <p>Ecosistemas digitales completos para que tu marca no solo se vea profesional, sino que genere prospectos todos los días.</p>
+        <ul>
+          <li>Gestión estratégica de redes sociales</li>
+          <li>Diseño de páginas web corporativas y landing pages</li>
+          <li>Dirección de arte</li>
+          <li>Campañas de publicidad paga (Meta Ads y Google Ads)</li>
+          <li>Consultoría personalizada 1 a 1</li>
+        </ul>
+        <a class="cta" href="#contacto">Solicitar plan a medida →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METODOLOGÍA -->
+<section>
+  <div class="container">
+    <span class="kicker">Metodología</span>
+    <h2>Ruta de creación en 6 pasos</h2>
+    <p class="lead">Un proceso claro, transparente y colaborativo con seguimiento en vivo vía Google Meet.</p>
+    <div class="pasos">
+      <div class="paso"><strong>01. Briefing (1er encuentro)</strong><span>Analizamos a fondo tu negocio, objetivos comerciales, público ideal y necesidades reales.</span></div>
+      <div class="paso"><strong>02. Investigación</strong><span>Estudiamos tu sector y competencia para detectar oportunidades de diferenciación visual.</span></div>
+      <div class="paso"><strong>03. Moodboard (2do encuentro)</strong><span>Construimos un lienzo visual de referencias, colores y estilos para validar la dirección creativa antes de producir.</span></div>
+      <div class="paso"><strong>04. Bocetaje y Guion</strong><span>Bajamos las ideas a estructura gráfica o guiones audiovisuales enfocados en conversión.</span></div>
+      <div class="paso"><strong>05. Digitalización y Producción</strong><span>Ejecutamos el diseño vectorial, rodaje en sitio o edición profesional cuidando cada detalle técnico.</span></div>
+      <div class="paso"><strong>06. Presentación y Entrega (3er encuentro)</strong><span>Presentamos las propuestas aplicadas en maquetas reales y entregamos todo tu material organizado en la nube.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE MÍ -->
+<section class="sobre" id="sobre-mi">
+  <div class="container">
+    <div class="foto">
+      <img src="yo1.jpg" alt="Eudomar Briceño" onerror="this.style.display='none';this.parentNode.style.minHeight='420px';this.parentNode.style.background='var(--azul-claro)'">
+    </div>
+    <div>
+      <span class="kicker">Sobre mí · Autoridad</span>
+      <h2>Hola, soy Eudomar Briceño</h2>
+      <p>Con más de 12 años de trayectoria, combino una formación técnica como Técnico Medio en Construcción Civil con mi título de TSU en Diseño Gráfico (IUTAJS). Esta doble visión me permite estructurar cada marca con orden, funcionalidad y alto impacto estético.</p>
+      <p>He colaborado con marcas líderes y agencias en Venezuela y Latinoamérica como YEZZ Mobile LATAM (Diseñador Senior regional), Ron Santa Teresa, Automercado San Diego, Hermes Ramírez, Whaaat Estudio y Bauhdesign Agency. Hoy lidero mi propio estudio creativo junto a una red de aliados especialistas (fotógrafos, diseñadores y comunicadores) para escalar proyectos corporativos y comerciales.</p>
+      <div class="clientes">
+        <span>YEZZ Mobile LATAM</span><span>Ron Santa Teresa</span><span>Automercado San Diego</span><span>Hermes Ramírez</span><span>Whaaat Estudio</span><span>Bauhdesign Agency</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTAFOLIO -->
+<section id="portafolio">
+  <div class="container">
+    <span class="kicker">Trabajos seleccionados</span>
+    <h2>Marcas que ya proyectan su verdadero valor</h2>
+    <p class="lead">Cada proyecto nace de una estrategia visual clara: desde identidad corporativa y empaques hasta producción audiovisual y ecosistemas digitales diseñados para convertir.</p>
+
+    <div class="filtros" role="group" aria-label="Filtrar proyectos">
+      <button class="activo" data-filtro="todos">Todos</button>
+      <button data-filtro="branding">Branding e Identidad</button>
+      <button data-filtro="audiovisual">Producción Audiovisual</button>
+      <button data-filtro="social">Social Media &amp; Ads</button>
+      <button data-filtro="web">Diseño Web</button>
+    </div>
+
+    <div class="casos">
+      <article class="caso" data-cat="branding social web">
+        <div class="imagen"><img src="img/marca-labohierro.jpg" alt="Portada de la presentación de marca Labohierro"></div>
+        <div class="cuerpo">
+          <span class="etiqueta">Branding · Identidad visual</span>
+          <h3>Labohierro</h3>
+          <p>Presentación de marca con identidad visual, redes sociales y web para un negocio de parrilla.</p>
+          <a class="btn-ver" href="https://drive.google.com/file/d/18-veRFLC9h8Zi-vQV_FrfMINgv-g3IEn/view?usp=drive_link" target="_blank" rel="noopener">Ver completa →</a>
+        </div>
+      </article>
+      <article class="caso" data-cat="branding social web">
+        <div class="imagen"><img src="img/marca-bliss.jpg" alt="Portada de la presentación de marca Bliss"></div>
+        <div class="cuerpo">
+          <span class="etiqueta">Branding · Identidad visual</span>
+          <h3>Bliss</h3>
+          <p>Identidad visual y presentación de marca con una tipografía geométrica de alto contraste.</p>
+          <a class="btn-ver" href="https://drive.google.com/file/d/1ObshCh74Trjb6cpABmK4AZtAKuL2Wbhz/view?usp=sharing" target="_blank" rel="noopener">Ver completa →</a>
+        </div>
+      </article>
+      <article class="caso" data-cat="branding social web">
+        <div class="imagen"><img src="img/marca-sbk.jpg" alt="Portada de la presentación de marca SBK Gourmet"></div>
+        <div class="cuerpo">
+          <span class="etiqueta">Branding · Identidad visual</span>
+          <h3>SBK Gourmet</h3>
+          <p>Presentación de marca con identidad visual, redes sociales y web para un restaurante gourmet.</p>
+          <a class="btn-ver" href="https://drive.google.com/file/d/1yMbvLxoFHRpaROay9YJW7KDU0WRDIFT6/view?usp=drive_link" target="_blank" rel="noopener">Ver completa →</a>
+        </div>
+      </article>
+    </div>
+    <div class="portfolio-cta">
+      <a class="btn-todos" href="https://drive.google.com/drive/folders/1-bCdVIJcwSO_Jg62ALPfnq8_Sl4-BZ6I?usp=drive_link" target="_blank" rel="noopener">Ver todos los proyectos de marca</a>
+    </div>
+    <p class="caso-cta">¿Quieres ver más proyectos o casos de tu industria? <a href="#contacto">Escríbeme y te comparto mi portafolio privado.</a></p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="container">
+    <span class="kicker">Preguntas frecuentes</span>
+    <h2>Lo que más me preguntan</h2>
+    <p class="lead" style="margin-bottom:30px"></p>
+    <details>
+      <summary>¿Cuánto tiempo toma desarrollar una Identidad Visual?</summary>
+      <p>El tiempo promedio es de 15 días hábiles posteriores a la aprobación del briefing, dependiendo de la complejidad del proyecto.</p>
+    </details>
+    <details>
+      <summary>¿Cómo nos comunicamos durante el proyecto?</summary>
+      <p>Mantenemos acompañamiento cercano por WhatsApp y realizamos 3 reuniones clave por Google Meet (Briefing, Moodboard y Presentación final).</p>
+    </details>
+    <details>
+      <summary>¿Qué pasa si quiero hacer ajustes a una propuesta?</summary>
+      <p>Cada propuesta tiene un respaldo estratégico y psicológico. Aun así, cuentas con 2 rondas de modificaciones sencillas incluidas para perfeccionar detalles de color, tipografía o composición.</p>
+    </details>
+    <details>
+      <summary>¿Cómo funcionan los pagos?</summary>
+      <p>Para iniciar y agendar tu proyecto se abona el 50% de anticipo y el 50% restante al finalizar y entregar todo el material. Aceptamos Zelle, Zinli, USDT (TRC20), PayPal y transferencias nacionales.</p>
+    </details>
+  </div>
+</section>
+
+<!-- AGENDA -->
+<section id="agenda">
+  <div class="container">
+    <span class="kicker">Agenda</span>
+    <h2>Agenda tu asesoría gratuita</h2>
+    <p class="lead">Elige el día y la hora que mejor te funcionen. La reunión es por Google Meet.</p>
+    <div class="portfolio-cta">
+      <a class="btn btn-primary" href="https://calendar.app.google/hYE93YwBdEJMFawG7" target="_blank" rel="noopener">Ver horarios disponibles y agendar</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="contacto" id="contacto">
+  <div class="container">
+    <div>
+      <span class="kicker">Hablemos de tu proyecto</span>
+      <h2>Cuéntame qué necesitas</h2>
+      <p>Completa este breve formulario con los datos de tu marca. Te responderé en menos de 24 horas hábiles con una propuesta clara o el enlace para agendar nuestra primera reunión por Google Meet.</p>
+      <p>¿Prefieres escribir directo? Hablemos por WhatsApp.</p>
+      <a class="btn btn-azul" href="https://wa.me/584125321147?text=Hola%20Eudomar%2C%20quiero%20cotizar%20mi%20proyecto" target="_blank" rel="noopener">Hablar por WhatsApp ahora</a>
+    </div>
+
+    <div class="formulario-google">
+      <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdmFla2pcsunAjlUG2mCeDGvzaZD0LY2HWxGJLdrCd5E3cg7A/viewform?embedded=true" width="100%" height="900" frameborder="0" marginheight="0" marginwidth="0" title="Formulario de contacto">Cargando formulario…</iframe>
+      <p class="privacidad">🔒 Tu información es 100% confidencial. Sin compromisos ni spam.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div>
+      <strong>Eudomar Designer</strong><br>
+      <span style="opacity:.8">Diseño gráfico · Producción audiovisual · Estrategia digital</span>
+    </div>
+    <div class="enlaces">
+      <a href="https://www.instagram.com/eudomardesigner" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://wa.me/584125321147" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+  </div>
+  <p class="copy">© 2026 Eudomar Designer. Todos los derechos reservados.</p>
+</footer>
+
+<a class="flotante" href="https://wa.me/584125321147?text=Hola%20Eudomar%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n" target="_blank" rel="noopener">💬 WhatsApp</a>
+
+<script>
+  // Filtro simple del portafolio
+  const botones = document.querySelectorAll('.filtros button');
+  const casos = document.querySelectorAll('.caso');
+  botones.forEach(b => b.addEventListener('click', () => {
+    botones.forEach(x => x.classList.remove('activo'));
+    b.classList.add('activo');
+    const f = b.dataset.filtro;
+    casos.forEach(c => {
+      c.style.display = (f === 'todos' || c.dataset.cat.includes(f)) ? '' : 'none';
+    });
+  }));
+</script>
+</body>
+</html>
