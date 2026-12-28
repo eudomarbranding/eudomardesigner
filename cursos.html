@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cursos de branding, contenido e IA | Eudomar Briceño</title>
+<meta name="description" content="Cursos en video de Eudomar Briceño: branding desde cero, creación de contenido con CapCut e inteligencia artificial para negocios.">
+<meta property="og:title" content="Cursos de branding, contenido e IA | Eudomar Briceño">
+<meta name="theme-color" content="#EE4E1F">
+<link rel="icon" href="img/logo-negro.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem('modo')==='oscuro')document.documentElement.classList.add('oscuro')}catch(e){}</script>
+<style>
+:root{
+  --papel:#FDF6E9; --tinta:#000000; --naranja:#EE4E1F; --naranja-claro:#FF8A3C; --morado:#6A2BD9; --crema:#FDF6E9; --gris:#4A453E;
+  --linea:rgba(0,0,0,.2); --radio:clamp(30px,2.9vw,56px);
+  --ondas-n:url(img/ondas-negra.svg?v=2); --ondas-b:url(img/ondas-blanca.svg?v=2);
+  --display:"Anton","Arial Narrow",Impact,sans-serif;
+  --texto:"Poppins",system-ui,sans-serif;
+  --margen:clamp(20px,6.25vw,120px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{font-family:var(--texto);font-size:18px;line-height:1.6;color:var(--tinta);background:var(--papel) var(--ondas-n) 50% 0/1600px;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--morado);outline-offset:3px}
+.caja{max-width:1920px;margin:0 auto;padding-left:var(--margen);padding-right:var(--margen)}
+h1,h2,h3,.cifra{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.002em}
+h2{font-size:clamp(44px,5vw,96px);line-height:1.08}
+.boton{display:inline-block;padding:17px 32px;border-radius:999px;font-weight:600;font-size:18px;line-height:1.3;text-decoration:none;background:var(--morado);color:var(--crema);border:2px solid var(--morado);transition:background .2s,color .2s,border-color .2s}
+.boton:hover{background:var(--tinta);border-color:var(--tinta)}
+.boton.linea{background:transparent;color:var(--tinta);border-color:var(--tinta)}
+.boton.linea:hover{background:var(--tinta);color:var(--papel)}
+.boton.negro{background:var(--tinta);border-color:var(--tinta)}
+.boton.negro:hover{background:var(--morado);border-color:var(--morado)}
+.enlace{font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+
+/* Encabezado */
+header{position:sticky;top:0;z-index:20;background:rgba(253,246,233,.62);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border-bottom:1px solid rgba(0,0,0,.12)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){header{background:var(--papel)}}
+header .caja{display:flex;align-items:center;justify-content:space-between;gap:24px;height:96px}
+header .logo img{height:68px;width:auto}
+nav{display:flex;gap:44px}
+nav a{text-decoration:none;font-weight:500;font-size:17px;padding:6px 0;border-bottom:3px solid transparent}
+nav a:hover{border-color:var(--morado)}
+header .boton{padding:12px 24px;font-size:16px}
+.menu{display:none}
+.lado{display:flex;align-items:center;gap:18px}
+.idioma{display:flex;padding:3px;border:2px solid var(--tinta);border-radius:999px;background:none;color:var(--tinta);font:600 14px/1 var(--texto);cursor:pointer}
+.idioma span{padding:8px 10px;border-radius:999px;transition:background .25s,color .25s}
+html:not([lang=en]) .idioma span:first-child,html[lang=en] .idioma span:last-child{background:var(--naranja);color:#000}
+.idioma:hover{border-color:var(--naranja)}
+
+/* Portada */
+.portada{position:relative;overflow:hidden}
+.portada .caja{position:relative;height:clamp(620px,48vw,920px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+h1{position:relative;z-index:3;font-size:clamp(54px,6vw,115px);line-height:1.1}
+.portada p{position:relative;z-index:3;max-width:29em;font-size:20px;margin:24px 0 28px}
+.acciones{position:relative;z-index:3;display:flex;flex-wrap:wrap;gap:14px}
+.circulo{position:absolute;z-index:0;right:5%;bottom:-13%;width:41%;aspect-ratio:1;border-radius:50%;background:var(--naranja)}
+.arco{position:absolute;z-index:1;right:1.8%;top:7%;height:86%;width:auto;fill:var(--naranja-claro)}
+.persona{position:absolute;z-index:2;right:6.5%;bottom:0;height:96%;width:auto;max-width:none}
+@media (prefers-reduced-motion:no-preference){
+  .circulo,.persona,.arco{animation:entra 1.1s cubic-bezier(.2,.7,.2,1) both}
+  .persona{animation-delay:.25s}.arco{animation-delay:.45s}
+  @keyframes entra{from{opacity:0;translate:160px 0}to{opacity:1;translate:0 0}}
+}
+
+/* Cifras */
+.cifras{display:grid;grid-template-columns:1.15fr 1fr 1.35fr;color:var(--crema)}
+.cifras div{display:flex;align-items:center;gap:26px;padding:38px var(--margen);background:var(--tinta) var(--ondas-b) 0 0/1600px}
+.cifras div:first-child{background:var(--morado) var(--ondas-b) 0 0/1600px}
+.cifras div+div{padding-left:56px;padding-right:40px}
+.cifras div+div+div{border-left:1px solid rgba(255,255,255,.25)}
+.cifra{font-size:clamp(46px,5vw,96px);line-height:1.1;white-space:nowrap}
+.cifras div>span{font-size:19px;line-height:1.4;max-width:11em}
+
+.num{display:inline-block;text-align:center}
+
+/* Marcas */
+.marcas{padding:130px 0}
+.titular{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:56px}
+.titular p{max-width:25em}
+.rejilla{display:grid;grid-template-columns:repeat(12,1fr);gap:52px 24px}
+.obra{grid-column:span 3}
+.obra.ancha{grid-column:span 6}
+.obra .foto{position:relative;height:500px;overflow:hidden;border-radius:var(--radio);background:var(--naranja)}
+.obra .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;visibility:hidden}
+.obra .foto img:first-child,.obra .foto img.ver{visibility:visible}
+.obra .foto.lista img:first-child:not(.ver){visibility:hidden}
+.obra .foto canvas{position:absolute;inset:0;width:100%;height:100%;visibility:hidden}
+.pausa{position:absolute;inset:0;width:100%;height:100%;border:0;background:none;cursor:pointer;opacity:0;transition:opacity .2s}
+.pausa::before{content:"";position:absolute;left:50%;top:50%;width:18px;height:26px;margin:-13px 0 0 -9px;border:solid #fff;border-width:0 6px;filter:drop-shadow(0 1px 5px rgba(0,0,0,.6))}
+.pausa.parado::before{width:0;height:0;margin:-16px 0 0 -10px;border-color:transparent transparent transparent #fff;border-width:16px 0 16px 26px}
+.pausa:focus-visible,.pausa.parado{opacity:1}
+@media (hover:hover){.obra .foto:hover .pausa{opacity:1}}
+.obra h3{font-size:34px;line-height:1.2;margin:20px 0 4px}
+.obra p{font-size:16px;line-height:1.5;color:var(--gris);margin-bottom:10px}
+.obra .enlace{font-size:16px}
+.marcas .pie{margin-top:60px}
+
+/* Servicios */
+.servicios{background:var(--naranja) var(--ondas-b) 50% 0/1600px;color:var(--tinta);padding:130px 0 110px}
+.servicios h2{color:var(--crema)}
+.tarjetas{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.tarjeta{display:flex;flex-direction:column;background:var(--crema);border-radius:var(--radio);padding:54px 56px 48px}
+.tarjeta h3{font-size:clamp(36px,2.9vw,56px);line-height:1.14;text-align:center}
+.tarjeta .para{text-align:center;max-width:27em;margin:12px auto 30px;text-wrap:balance}
+.tarjeta ul{list-style:none;margin-bottom:34px}
+.tarjeta li{position:relative;padding-left:38px;margin-bottom:11px}
+.tarjeta li svg{position:absolute;left:0;top:.2em;width:22px;height:22px;fill:none;stroke:var(--morado);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.precio{margin-top:auto;font-family:var(--display);font-size:clamp(54px,4.4vw,84px);line-height:1.15;color:var(--naranja)}
+.precio small{font-family:var(--texto);font-weight:500;font-size:20px;color:var(--tinta);margin-left:12px}
+.nota{font-size:16px;margin:4px 0 24px}
+.tarjeta .boton{text-align:center;padding:20px 24px}
+.tarjeta .enlace{align-self:center;margin-top:20px}
+.tarjeta.fuerte{background:var(--morado);color:var(--crema)}
+.fuerte li svg{stroke:var(--naranja-claro)}
+.fuerte .precio,.fuerte .precio small{color:var(--crema)}
+.fuerte .boton{background:var(--naranja-claro);border-color:var(--naranja-claro);color:var(--tinta)}
+.fuerte .boton:hover{background:var(--crema);border-color:var(--crema)}
+
+/* Cursos */
+.cursos{padding:130px 0 0}
+.tapas{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.tapa{display:flex;flex-direction:column;border-radius:var(--radio);padding:44px 44px 40px;text-decoration:none;min-height:560px;color:#000;background:var(--naranja-claro)}
+.tapa.mor{background:var(--morado);color:var(--crema)}.tapa.nar{background:var(--naranja)}
+.tapa svg{width:100%;margin-bottom:auto;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.tapa svg .n rect{fill:currentColor;stroke:none}.tapa svg .s{fill:currentColor}.tapa svg .f{stroke-width:2;stroke-dasharray:2 9}.tapa svg .g{stroke-width:12}
+.tapa:hover svg{transform:translateY(-8px)}
+.tapa h3{font-size:clamp(40px,3.5vw,68px);line-height:1.1;margin:34px 0 10px}
+.tapa .mas{margin-top:18px;padding-top:16px;border-top:2px solid currentColor;font-weight:600;font-size:16px}
+.cursos .pie{margin-top:48px}
+@media (min-width:1101px) and (max-width:1420px){nav{gap:26px}nav a{font-size:16px}}
+@media (max-width:1100px){.cursos{padding:80px 0 0}.tapas{grid-template-columns:1fr}.tapa{min-height:0;padding:36px 30px 32px}.tapa svg{max-width:360px}}
+@media (prefers-reduced-motion:reduce){.tapa svg{transition:none}}
+
+/* Sobre mí */
+.sobre .caja{display:grid;grid-template-columns:5fr 7fr;gap:96px;align-items:center;padding-top:130px;padding-bottom:130px}
+.retrato{position:relative;padding:0 0 36px 36px}
+.retrato::before{content:"";position:absolute;left:0;bottom:0;width:72%;height:72%;background:var(--morado);border-radius:var(--radio)}
+.retrato img{position:relative;width:100%;border-radius:var(--radio)}
+.sobre p{max-width:36em;margin-top:22px}
+.hitos{margin-top:34px;border-bottom:1px solid var(--linea)}
+.hitos div{display:grid;grid-template-columns:270px 1fr;gap:28px;align-items:baseline;padding:17px 0;border-top:1px solid var(--linea)}
+.hitos dt{font-family:var(--display);text-transform:uppercase;font-size:28px;line-height:1.25;color:var(--naranja)}
+.hitos dd{line-height:1.5}
+
+/* Pasos */
+.pasos{background:var(--naranja) var(--ondas-b) 50% 0/1600px;color:var(--tinta);padding:120px 0}
+.pasos ol{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);gap:32px}
+.pasos h2,.pasos .cifra{color:var(--crema)}
+.pasos li{border-top:3px solid var(--tinta);padding-top:20px}
+.pasos .cifra{display:block;font-size:84px;line-height:1.15}
+.pasos strong{display:block;font-weight:600;font-size:20px;margin:8px 0 8px}
+.pasos li span:last-child{font-size:16px;line-height:1.5;display:block}
+
+/* Preguntas */
+.preguntas .caja{display:grid;grid-template-columns:5fr 7fr;gap:96px;padding-top:130px;padding-bottom:130px}
+details{border-top:1px solid var(--linea)}
+details:last-child{border-bottom:1px solid var(--linea)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:24px;font-weight:600;font-size:21px;line-height:1.4;padding:23px 0}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-weight:400;font-size:32px;line-height:.95;color:var(--morado)}
+details[open] summary::after{content:"–"}
+details p{padding:0 60px 26px 0;color:var(--gris)}
+
+/* Contacto */
+.contacto{background:var(--naranja-claro) var(--ondas-n) 50% 0/1600px}
+.contacto .caja{display:grid;grid-template-columns:6fr 6fr;gap:80px;padding-top:120px;padding-bottom:120px;align-items:start}
+.contacto h2{font-size:clamp(56px,6.6vw,126px)}
+.contacto p{max-width:28em;font-size:20px;margin:26px 0 32px}
+.contacto .boton.linea:hover{color:var(--crema)}
+.contacto .caja>div:first-child{position:sticky;top:140px}
+.formulario{background:var(--crema);padding:24px;border-radius:var(--radio);overflow:hidden}
+.formulario iframe{display:block;width:100%;height:820px;border:0}
+.contacto .formulario p{font-size:15px;margin:14px 0 0;max-width:none;text-align:center}
+
+/* Pie */
+footer{background:var(--tinta) var(--ondas-b) 50% 0/1600px;color:var(--crema);padding:64px 0}
+footer .caja{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
+footer img{height:110px;width:auto}
+footer nav a:hover{border-color:var(--naranja)}
+footer small{font-size:15px;color:#CFCFCF}
+.flotantes{position:fixed;right:22px;bottom:22px;z-index:30;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.flotante{border-radius:999px;background:var(--morado);color:var(--crema);padding:14px 22px;font-weight:600;font-size:17px;text-decoration:none}
+.flotante:hover{background:#000}
+
+/* Botón de modo claro / oscuro */
+.modo{position:relative;width:84px;height:46px;border:2px solid #000;border-radius:999px;background:var(--crema);cursor:pointer;padding:0;transition:background .45s,border-color .45s}
+.modo span{position:absolute;left:4px;top:4px;width:34px;height:34px;border-radius:50%;background:var(--naranja);display:grid;place-items:center;transition:transform .55s cubic-bezier(.5,1.5,.5,1),background .45s}
+.modo svg{grid-area:1/1;width:20px;height:20px;transition:opacity .3s,transform .55s}
+.modo .sol{fill:var(--crema);stroke:var(--crema);stroke-width:2;stroke-linecap:round}
+.modo .luna{fill:#000;opacity:0;transform:rotate(-90deg) scale(.4)}
+.oscuro .modo{background:#1F1F21;border-color:var(--crema)}
+.oscuro .modo span{transform:translateX(38px);background:var(--naranja-claro)}
+.oscuro .modo .sol{opacity:0;transform:rotate(90deg) scale(.4)}
+.oscuro .modo .luna{opacity:1;transform:none}
+
+/* Modo oscuro: gris en lugar de crema; las secciones naranjas se mantienen */
+.oscuro{--papel:#1F1F21;--tinta:#FDF6E9;--gris:#CBC4B9;--linea:rgba(253,246,233,.24);--ondas-n:var(--ondas-b)}
+.oscuro .cifras,.oscuro .servicios,.oscuro .pasos,.oscuro .contacto,.oscuro footer{--tinta:#000}
+.oscuro .contacto{--ondas-n:url(img/ondas-negra.svg?v=2);color:#000}
+.oscuro header{background:rgba(31,31,33,.66);border-color:rgba(253,246,233,.16)}
+.oscuro header .logo img{filter:brightness(0) invert(1)}
+.oscuro header .boton{background:var(--crema);border-color:var(--crema);color:#000}
+.oscuro .tarjeta:not(.fuerte){--tinta:#FDF6E9;background:#28282B;color:var(--crema)}
+.oscuro .tarjeta:not(.fuerte) li svg{stroke:var(--naranja-claro)}
+.oscuro summary::after{color:var(--naranja-claro)}
+.oscuro header .boton:hover,.oscuro .portada .boton:not(.linea):hover,.oscuro .marcas .boton:hover,.oscuro .tarjeta:not(.fuerte) .boton:hover{background:var(--naranja-claro);border-color:var(--naranja-claro);color:#000}
+.oscuro nav a:hover{border-color:var(--naranja-claro)}
+.oscuro :focus-visible{outline-color:var(--naranja-claro)}
+
+/* La página cambia con un círculo que crece desde el botón */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){z-index:2}
+.fundido,.fundido *{transition:background-color .5s,color .5s,border-color .5s,fill .5s!important}
+
+@media (max-width:1100px){
+  header nav{display:none}
+  .menu{display:block;border:0}
+  .menu:last-child{border:0}
+  .menu summary{font-size:17px;padding:10px 0}
+  .menu summary::after{display:none}
+  .menu nav{display:flex;position:absolute;left:0;right:0;top:80px;background:var(--papel);flex-direction:column;gap:0;padding:8px var(--margen) 20px;border-bottom:1px solid var(--linea)}
+  .menu nav a{padding:12px 0;font-size:20px}
+  header .caja{height:80px;gap:16px}header .logo{margin-right:auto}header .logo img{height:58px}
+  .portada .caja{height:auto;padding-top:48px;display:block}
+  h1{font-size:clamp(46px,13.4vw,104px)}h1 br{display:none}
+  .lienzo{position:relative;height:clamp(400px,96vw,760px);margin:28px calc(var(--margen)*-1) 0}
+  .circulo{right:9%;bottom:-16%;width:82%}
+  .persona{right:auto;left:50%;transform:translateX(-50%);height:98%}
+  .arco{right:3%;top:8%;height:84%}
+  .cifras{grid-template-columns:1fr}
+  .cifras div,.cifras div+div{padding:22px var(--margen)}
+  .cifras div+div+div{border-left:0;border-top:1px solid rgba(255,255,255,.25)}
+  .titular{display:block;margin-bottom:38px}.titular p{margin-top:16px}
+  .marcas,.servicios,.pasos{padding:80px 0}
+  .obra{grid-column:span 6}.obra.ancha{grid-column:span 12}
+  .obra .foto{height:clamp(240px,56vw,460px)}
+  .tarjeta{padding:44px 36px 38px}
+  .sobre .caja,.preguntas .caja,.contacto .caja{grid-template-columns:1fr;gap:48px;padding-top:80px;padding-bottom:80px}
+  .contacto .caja>div:first-child{position:static}
+  .pasos ol{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  body{font-size:17px}
+  header .boton{padding:10px 15px;font-size:14px;white-space:nowrap}
+  header .caja{gap:12px}.lado{gap:10px}.idioma{padding:2px}.idioma span{padding:9px 11px}
+  html:not([lang=en]) .idioma span:first-child,html[lang=en] .idioma span:last-child{display:none}
+  .portada .boton{padding:15px 24px;font-size:17px}
+  .modo{width:68px;height:40px}.modo span{width:28px;height:28px}.oscuro .modo span{transform:translateX(28px)}.modo svg{width:17px;height:17px}
+  .obra,.obra.ancha{grid-column:span 12}.obra .foto{height:88vw}.obra.ancha .foto{height:54vw}
+  .cifra{font-size:42px}.cifras div{gap:18px}.cifras div>span{font-size:16px}
+  .flotantes{right:14px;bottom:14px;gap:10px}.flotante{padding:11px 17px;font-size:15px}
+  .rejilla{gap:40px 0}
+  .tarjetas{grid-template-columns:1fr;gap:18px}.tarjeta{padding:38px 24px 30px}.precio small{display:block;margin:0}
+  .pasos .cifra{font-size:64px}.pasos ol{gap:28px 20px}
+  .hitos div{grid-template-columns:1fr;gap:4px}
+  details p{padding-right:0}
+  .formulario{padding:8px}
+  footer nav{gap:24px}footer{padding-bottom:140px}
+}
+@media (max-width:350px){header .boton{display:none}.cifra{font-size:34px}.cifras div{gap:12px}footer nav{gap:14px}}
+@media (min-width:1101px){.lienzo{position:absolute;inset:0}}
+
+/* Página de cursos */
+nav a[aria-current]{border-color:var(--naranja)}
+.entrada .caja{display:grid;grid-template-columns:5fr 7fr;gap:72px;align-items:center;padding-top:84px;padding-bottom:110px}
+.entrada h1{font-size:clamp(50px,5vw,96px)}
+.entrada p{max-width:28em;font-size:20px;margin:22px 0 28px}
+.video{position:relative;aspect-ratio:16/9;border-radius:var(--radio);overflow:hidden;background:var(--naranja);color:#000}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.video img{position:absolute;right:3%;bottom:0;height:94%;width:auto;max-width:none}
+.video .aviso{position:absolute;left:7%;top:50%;transform:translateY(-50%);width:44%}
+.video .aviso b{display:block;font:400 clamp(28px,3.1vw,60px)/1.12 var(--display);text-transform:uppercase;color:var(--crema)}
+.video .aviso span{display:block;margin-top:10px;font-weight:500}
+.lista-cursos{background:none;padding-bottom:110px}
+.curso{display:grid;grid-template-columns:5fr 7fr;gap:72px;padding:64px 0;border-top:1px solid var(--linea);scroll-margin-top:90px}
+.curso .tapa{min-height:540px;align-self:start}.curso .tapa:hover svg{transform:none}
+.curso .tapa h2{font-size:clamp(46px,4.4vw,84px);margin:34px 0 10px}
+.detalle h3{font-size:34px;line-height:1.2}
+.detalle ol{list-style:none;margin:18px 0 32px}
+.detalle li{display:grid;grid-template-columns:56px 1fr;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--linea);line-height:1.45}
+.detalle li b{font:400 28px/1.2 var(--display);color:var(--naranja)}
+.compra{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px}
+.compra .estado{font-weight:500}
+.compra .precio{margin:0}.oscuro .compra .precio small{color:var(--tinta)}
+.camino{background:var(--naranja) var(--ondas-b) 50% 0/1600px;color:#000;padding:110px 0}
+.camino h2{color:var(--crema);margin-bottom:48px}
+.camino ol{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+.camino li{border-top:3px solid #000;padding-top:18px;font-size:17px;line-height:1.5}
+.camino .cifra{display:block;font-size:72px;line-height:1.2;color:var(--crema)}
+.camino strong{display:block;font-weight:600;font-size:20px;margin:6px 0}
+/* Ventanas */
+dialog{width:min(680px,calc(100vw - 28px));max-height:calc(100dvh - 28px);margin:auto;border:0;border-radius:34px;padding:40px 44px;background:var(--papel);color:var(--tinta);overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.62)}
+dialog h2{font-size:clamp(34px,4vw,52px);padding-right:56px}
+dialog p{margin:10px 0 0}
+.cerrar{position:absolute;right:24px;top:24px;width:46px;height:46px;border-radius:50%;border:2px solid var(--tinta);background:none;color:var(--tinta);font:400 26px/1 var(--texto);cursor:pointer}
+form label,fieldset legend{display:block;font-weight:600;font-size:16px;margin:20px 0 6px}fieldset legend{padding:20px 0 2px;margin:0 0 6px}
+form input:not([type=radio]){width:100%;font:400 17px/1.4 var(--texto);color:var(--tinta);background:transparent;border:2px solid var(--linea);border-radius:16px;padding:13px 16px}
+form input:focus{border-color:var(--morado);outline:none}.oscuro form input:focus{border-color:var(--naranja-claro)}
+fieldset{border:0}
+.metodos{display:flex;flex-wrap:wrap;gap:10px}
+.metodos label{margin:0;font-weight:500;border:2px solid var(--linea);border-radius:999px;padding:10px 20px;cursor:pointer}
+.metodos label:has(:checked){background:var(--morado);border-color:var(--morado);color:var(--crema)}
+.metodos label:has(:focus-visible){outline:3px solid var(--naranja-claro);outline-offset:3px}
+.metodos input{position:absolute;opacity:0}
+.datos{white-space:pre-line;background:#FFE1C9;color:#000;border-radius:20px;padding:18px 22px;margin-top:16px;overflow-wrap:anywhere}
+form .boton{width:100%;margin-top:26px;font-family:inherit;cursor:pointer}
+form .boton:disabled{opacity:.55;cursor:default}
+.ayuda{font-size:15px;color:var(--gris)}
+.error{color:#B3240A;font-weight:600}.oscuro .error{color:#FF9C7A}
+.error:empty{display:none}
+.oscuro dialog .boton:hover,.oscuro .entrada .boton:not(.linea):hover,.oscuro .detalle .boton:hover{background:var(--naranja-claro);border-color:var(--naranja-claro);color:#000}
+/* Aula */
+.aula{padding:56px 0 110px}
+.aula .cabeza{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:32px}
+.aula .cabeza h1{font-size:clamp(42px,4.6vw,84px)}
+.salon{display:grid;grid-template-columns:7fr 4fr;gap:44px;align-items:start}
+.salon .video{background:#000}
+.salon h2{font-size:clamp(30px,2.8vw,50px);margin:24px 0 14px}
+.lecciones{list-style:none}
+.lecciones button{display:grid;grid-template-columns:46px 1fr 26px;align-items:center;gap:10px;width:100%;text-align:left;font:500 17px/1.4 var(--texto);color:var(--tinta);background:none;border:0;border-bottom:1px solid var(--linea);padding:17px 6px;cursor:pointer}
+.lecciones b{font:400 28px/1 var(--display);color:var(--naranja)}
+.lecciones [aria-current]{background:var(--morado);color:var(--crema);border-radius:18px;padding-left:16px;padding-right:16px;border-color:transparent}.lecciones [aria-current] b{color:var(--naranja-claro)}
+.lecciones button:disabled{color:var(--gris);cursor:not-allowed}.lecciones button:disabled b{color:inherit}
+.lecciones svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.prueba{background:var(--morado);color:var(--crema);text-align:center;padding:10px 20px;font-weight:500;font-size:16px}
+[hidden]{display:none!important}
+@media (max-width:1100px){.entrada .caja,.curso,.salon{grid-template-columns:1fr;gap:36px}.entrada .caja{padding-top:48px;padding-bottom:70px}.curso .tapa{min-height:0}.camino{padding:80px 0}.camino ol{grid-template-columns:1fr 1fr}.lista-cursos{padding-bottom:60px}}
+@media (max-width:640px){dialog{padding:30px 22px;border-radius:28px}.cerrar{right:14px;top:16px}.camino .cifra{font-size:56px}.camino ol{gap:28px 20px}.detalle li{grid-template-columns:42px 1fr}.compra .boton{width:100%;text-align:center}.video .aviso{width:52%}.video .aviso span{font-size:14px;line-height:1.4}.video:has(img){aspect-ratio:4/3}}
+@media (max-width:400px){.camino ol{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<p class="prueba" hidden>Modo de prueba: nada se cobra ni se envía.</p>
+<header>
+  <div class="caja">
+    <a class="logo" href="index.html#inicio"><img src="img/logo-negro.png" alt="Eudomar Designer"></a>
+    <nav aria-label="Principal">
+      <a href="index.html#portafolio">Portafolio</a><a href="index.html#servicios">Servicios</a><a href="cursos.html" aria-current="page">Cursos</a><a href="index.html#sobre-mi">Sobre mí</a><a href="index.html#faq">Preguntas</a><a href="index.html#contacto">Contacto</a>
+    </nav>
+    <div class="lado">
+      <button class="idioma" type="button" aria-label="Switch to English" title="Español / English"><span>ES</span><span>EN</span></button>
+      <a class="boton negro" href="https://calendar.app.google/hYE93YwBdEJMFawG7" target="_blank" rel="noopener">Agendar asesoría</a>
+    </div>
+    <details class="menu"><summary>Menú</summary>
+      <nav aria-label="Menú móvil"><a href="index.html#portafolio">Portafolio</a><a href="index.html#servicios">Servicios</a><a href="cursos.html" aria-current="page">Cursos</a><a href="index.html#sobre-mi">Sobre mí</a><a href="index.html#faq">Preguntas</a><a href="index.html#contacto">Contacto</a></nav>
+    </details>
+  </div>
+</header>
+<main id="venta">
+<section class="entrada">
+  <div class="caja">
+    <div>
+      <h1>Aprende a crear, editar y vender mejor</h1>
+      <p>Te enseño en video lo que uso en mi trabajo como diseñador. Empiezas por lo básico y cada módulo abre el siguiente.</p>
+      <div class="acciones"><a class="boton" href="#cursos">Ver los cursos</a><button class="boton linea" type="button" data-abre="ingreso" style="font-family:inherit;cursor:pointer">Ya soy alumno</button></div>
+    </div>
+    <div class="video" id="intro"><img src="img/eudomar-hero.webp" alt="Eudomar Briceño, diseñador gráfico"><div class="aviso"><b>Video de bienvenida</b><span>Muy pronto te cuento aquí de qué trata cada curso.</span></div></div>
+  </div>
+</section>
+<section class="lista-cursos" id="cursos"><div class="caja"><article class="curso" id="branding">
+      <div class="tapa mor"><svg viewBox="0 0 400 210" aria-hidden="true"><path d="M40 170C40 40 360 200 360 50"/><path d="M40 170V60M360 50v110" class="f"/><g class="n"><rect x="30" y="160" width="20" height="20"/><rect x="350" y="40" width="20" height="20"/></g><circle cx="40" cy="60" r="8"/><circle cx="360" cy="160" r="8"/></svg><h2>Branding desde cero</h2><p>Crea una marca completa, de la idea al manual de identidad.</p></div>
+      <div class="detalle">
+        <h3>Lo que vas a ver</h3>
+        <ol><li><b>1</b><span>Qué es una marca y qué no</span></li><li><b>2</b><span>Investigación: negocio, público y competencia</span></li><li><b>3</b><span>Concepto y moodboard</span></li><li><b>4</b><span>Diseño del logotipo</span></li><li><b>5</b><span>Color, tipografía y aplicaciones</span></li><li><b>6</b><span>Manual de marca y entrega al cliente</span></li></ol>
+        <div class="compra" data-curso="branding"><p class="estado">Muy pronto. Estoy grabando los módulos.</p><a class="boton" target="_blank" rel="noopener" href="https://wa.me/584125321147?text=Hola%20Eudomar%2C%20av%C3%ADsame%20cuando%20abra%20el%20curso%20Branding%20desde%20cero">Avísame cuando abra</a></div>
+      </div>
+    </article><article class="curso" id="contenido">
+      <div class="tapa cla"><svg viewBox="0 0 400 210" aria-hidden="true"><g class="n"><rect x="30" y="50" width="120" height="44" rx="10"/><rect x="160" y="50" width="70" height="44" rx="10"/><rect x="240" y="50" width="130" height="44" rx="10"/></g><path d="M30 126h180M224 126h146" class="g"/><path d="M30 160h70M116 160h150" class="g"/><path d="M196 24v166"/><path d="M184 18h24l-12 16z" class="s"/></svg><h2>Contenido con CapCut</h2><p>Graba con tu teléfono y edita videos que ayuden a vender.</p></div>
+      <div class="detalle">
+        <h3>Lo que vas a ver</h3>
+        <ol><li><b>1</b><span>Ideas y guion para vender</span></li><li><b>2</b><span>Grabar bien con el teléfono</span></li><li><b>3</b><span>CapCut desde cero: primeros cortes</span></li><li><b>4</b><span>Subtítulos, música y ritmo</span></li><li><b>5</b><span>Efectos, transiciones y color</span></li><li><b>6</b><span>Exportar, publicar y medir</span></li></ol>
+        <div class="compra" data-curso="contenido"><p class="estado">Muy pronto. Estoy grabando los módulos.</p><a class="boton" target="_blank" rel="noopener" href="https://wa.me/584125321147?text=Hola%20Eudomar%2C%20av%C3%ADsame%20cuando%20abra%20el%20curso%20Contenido%20con%20CapCut">Avísame cuando abra</a></div>
+      </div>
+    </article><article class="curso" id="ia">
+      <div class="tapa nar"><svg viewBox="0 0 400 210" aria-hidden="true"><rect x="30" y="118" width="340" height="62" rx="31"/><path d="M62 149h150" class="g"/><path d="M236 134v30"/><path d="M320 14c5 34 14 43 48 48-34 5-43 14-48 48-5-34-14-43-48-48 34-5 43-14 48-48z" class="s"/><path d="M236 24c2 14 6 18 20 20-14 2-18 6-20 20-2-14-6-18-20-20 14-2 18-6 20-20z" class="s"/></svg><h2>IA para negocios</h2><p>Usa herramientas de inteligencia artificial en tu trabajo diario.</p></div>
+      <div class="detalle">
+        <h3>Lo que vas a ver</h3>
+        <ol><li><b>1</b><span>Qué puede hacer la IA por tu negocio</span></li><li><b>2</b><span>Cómo pedirle bien las cosas: prompts</span></li><li><b>3</b><span>Textos, propuestas y atención al cliente</span></li><li><b>4</b><span>Imágenes y diseño con IA</span></li><li><b>5</b><span>Video y voz con IA</span></li><li><b>6</b><span>Tu rutina semanal con IA</span></li></ol>
+        <div class="compra" data-curso="ia"><p class="estado">Muy pronto. Estoy grabando los módulos.</p><a class="boton" target="_blank" rel="noopener" href="https://wa.me/584125321147?text=Hola%20Eudomar%2C%20av%C3%ADsame%20cuando%20abra%20el%20curso%20IA%20para%20negocios">Avísame cuando abra</a></div>
+      </div>
+    </article></div></section>
+<section class="camino"><div class="caja">
+  <h2>Cómo funciona</h2>
+  <ol>
+    <li><span class="cifra">1</span><strong>Elige tu curso</strong>Llenas tus datos y escoges cómo quieres pagar.</li>
+    <li><span class="cifra">2</span><strong>Paga y sube tu comprobante</strong>Ves los datos de pago y adjuntas la captura. Es obligatoria.</li>
+    <li><span class="cifra">3</span><strong>Entra de una vez</strong>Recibes un código personal en pantalla y en tu correo.</li>
+    <li><span class="cifra">4</span><strong>Avanza por módulos</strong>Al terminar uno se abre el siguiente, en orden.</li>
+  </ol>
+</div></section>
+</main>
+<main id="aula" class="aula" hidden><div class="caja">
+  <div class="cabeza"><h1 id="aula-curso"></h1><button class="boton linea" id="salir" type="button" style="font-family:inherit;cursor:pointer">Salir</button></div>
+  <div class="salon"><div><div class="video" id="reproductor"></div><h2 id="leccion"></h2><p class="error" id="aula-error" role="alert"></p><button class="boton" id="listo" type="button" style="font-family:inherit;cursor:pointer"></button><p class="ayuda" id="aula-ayuda" style="margin-top:12px"></p></div><ol class="lecciones" id="lecciones"></ol></div>
+</div></main>
+
+<dialog id="inscripcion" aria-labelledby="ins-t">
+  <button class="cerrar" type="button" aria-label="Cerrar">×</button>
+  <form id="f-pago"><h2 id="ins-t"></h2><p id="ins-precio"></p>
+    <label for="i-nombre">Nombre y apellido</label><input id="i-nombre" name="nombre" autocomplete="name" maxlength="80" required>
+    <label for="i-correo">Correo</label><input id="i-correo" name="correo" type="email" autocomplete="email" maxlength="120" required>
+    <label for="i-wa">WhatsApp</label><input id="i-wa" name="whatsapp" type="tel" autocomplete="tel" maxlength="30" minlength="7" required>
+    <fieldset><legend>¿Cómo vas a pagar?</legend><div class="metodos" id="metodos"></div></fieldset>
+    <div class="datos" id="datos" hidden></div>
+    <label for="i-ref">Número de referencia del pago</label><input id="i-ref" name="referencia" maxlength="60" required>
+    <label for="i-comp">Comprobante de pago (obligatorio)</label><input id="i-comp" name="archivo" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" required>
+    <p class="ayuda">Captura de pantalla o PDF, hasta 5 MB. Solo la ve Eudomar.</p>
+    <p class="error" role="alert"></p><button class="boton">Enviar comprobante</button>
+  </form>
+  <div id="ins-listo" hidden><h2>Recibí tu comprobante</h2><div id="ins-auto" hidden><p>Tu curso ya está activo. Este es tu código personal, también te llegará al correo:</p><p class="datos" id="ins-codigo" style="font:400 34px/1.2 var(--display);text-align:center"></p><button class="boton" id="ins-entrar" type="button" style="width:100%;margin-top:22px;font-family:inherit;cursor:pointer">Entrar al curso</button><p class="ayuda">Si el pago no llega a la cuenta, el acceso se desactiva.</p></div><p id="ins-espera" hidden>Voy a confirmar que el pago llegó. Cuando esté listo, tu código de acceso te llegará al correo que escribiste. Revisa también la carpeta de spam.</p></div>
+</dialog>
+<dialog id="ingreso" aria-labelledby="ing-t">
+  <button class="cerrar" type="button" aria-label="Cerrar">×</button>
+  <form id="f-ingreso"><h2 id="ing-t">Entra a tu curso</h2>
+    <label for="e-correo">Correo</label><input id="e-correo" name="correo" type="email" autocomplete="email" required>
+    <label for="e-codigo">Código de acceso</label><input id="e-codigo" name="codigo" autocomplete="off" maxlength="20" required>
+    <p class="ayuda">Es el código que te llegó por correo al enviar tu pago.</p>
+    <p class="error" role="alert"></p><button class="boton">Entrar</button>
+  </form>
+</dialog>
+<footer>
+  <div class="caja">
+    <img src="img/logo-blanco.png" alt="Eudomar Designer">
+    <nav aria-label="Redes"><a href="https://www.instagram.com/eudomardesigner" target="_blank" rel="noopener">Instagram</a><a href="https://wa.me/584125321147" target="_blank" rel="noopener">WhatsApp</a><a href="index.html#contacto">Contacto</a></nav>
+    <small>© 2026 Eudomar Designer. Todos los derechos reservados.</small>
+  </div>
+</footer>
+<div class="flotantes">
+  <button class="modo" type="button" role="switch" aria-checked="false" aria-label="Modo oscuro" title="Cambiar entre claro y oscuro"><span><svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.2v2.4M12 19.4v2.4M2.2 12h2.4M19.4 12h2.4M5.1 5.1l1.7 1.7M17.2 17.2l1.7 1.7M5.1 18.9l1.7-1.7M17.2 6.8l1.7-1.7"/></svg><svg class="luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.8 8.8 0 0 1 9.4 3.5a8.8 8.8 0 1 0 11.1 11.1z"/></svg></span></button>
+  <a class="flotante" href="https://wa.me/584125321147?text=Hola%20Eudomar%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n" target="_blank" rel="noopener">WhatsApp</a>
+</div>
+<script>
+document.querySelectorAll('.menu nav a').forEach(a=>a.addEventListener('click',()=>a.closest('details').removeAttribute('open')));
+
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* Español / inglés. Para corregir una traducción, edita el texto de la derecha. */
+const INGLES={
+ "Cursos": "Courses",
+ "Aprende a hacerlo": "Learn to do it",
+ "tú mismo": "yourself",
+ "Cursos en video, por módulos. Avanzas en orden, desde lo más básico hasta lo más avanzado.": "Video courses taught in modules. You move in order, from the basics to the most advanced. Courses are in Spanish.",
+ "Conocer los cursos": "Explore the courses",
+ "6 módulos, del básico al avanzado": "6 modules, from basic to advanced",
+ "Branding desde cero": "Branding from scratch",
+ "Contenido con CapCut": "Content with CapCut",
+ "IA para negocios": "AI for business",
+ "Crea una marca completa, de la idea al manual de identidad.": "Create a complete brand, from the idea to the guidelines.",
+ "Graba con tu teléfono y edita videos que ayuden a vender.": "Film with your phone and edit videos that help you sell.",
+ "Usa herramientas de inteligencia artificial en tu trabajo diario.": "Use artificial intelligence tools in your daily work.",
+ "Portafolio": "Portfolio",
+ "Servicios": "Services",
+ "Sobre mí": "About me",
+ "Preguntas": "FAQ",
+ "Contacto": "Contact",
+ "Agendar asesoría": "Book a call",
+ "Menú": "Menu",
+ "Transformo ideas": "I turn ideas",
+ "en marcas memorables": "into memorable brands",
+ "y contenido": "and audiovisual",
+ "audiovisual": "content",
+ "que vende": "that sells",
+ "Diseño gráfico, branding y producción audiovisual para negocios que quieren verse profesionales y vender más.": "Graphic design, branding and audiovisual production for businesses that want to look professional and sell more.",
+ "Agendar asesoría gratuita": "Book a free call",
+ "Ver portafolio": "View portfolio",
+ "años de experiencia": "years of experience",
+ "áreas: marca, audiovisual y redes": "areas: branding, video and social media",
+ "clientes en Venezuela y Latinoamérica": "clients in Venezuela and Latin America",
+ "Proyectos reales": "Real branding",
+ "de branding": "projects",
+ "Presentaciones de marca completas, con identidad visual y aplicaciones.": "Complete brand presentations, with visual identity and applications.",
+ "Branding completo para la empresa argentina que creó la parrilla personalizada de Lionel Messi.": "Complete branding for the Argentine company that built Lionel Messi’s custom grill.",
+ "Ver completa": "View full project",
+ "Identidad visual para una empresa de cuidado de recién nacidos.": "Visual identity for a newborn care company.",
+ "Marca, redes y web para un restaurante de Nueva York.": "Brand, social media and website for a New York restaurant.",
+ "Marca y empaque para una línea de cuidado capilar.": "Brand and packaging for a hair care line.",
+ "Ver en la carpeta": "View in folder",
+ "Identidad visual para un cantante de música cristiana tropical.": "Visual identity for a tropical Christian music singer.",
+ "Identidad visual y aplicaciones para un negocio de acabados y materiales de construcción.": "Visual identity and applications for a building materials and finishes business.",
+ "Ver todos los proyectos de marca": "View all brand projects",
+ "Elige lo que": "Choose what",
+ "necesitas hoy": "you need today",
+ "Estos son los precios base. Si necesitas algo a la medida, escríbeme y te doy la inversión exacta.": "These are base prices in US dollars. If you need something custom, message me and I’ll give you an exact quote.",
+ "Identidad visual y branding": "Visual identity and branding",
+ "Para negocios que empiezan o que necesitan renovar su imagen.": "For businesses starting out or refreshing their image.",
+ "Logotipo con 3 propuestas iniciales": "Logo with 3 initial proposals",
+ "Paleta de color y tipografías": "Color palette and typefaces",
+ "Manual de identidad en PDF": "Brand guidelines in PDF",
+ "Archivos vectoriales y kit para redes": "Vector files and social media kit",
+ "pago único": "one-time payment",
+ "Incluye dos modificaciones sencillas.": "Includes two simple revisions.",
+ "Quiero mi identidad visual": "I want my visual identity",
+ "Producción audiovisual": "Audiovisual production",
+ "Para marcas que quieren vender con video.": "For brands that want to sell with video.",
+ "Guion y conceptualización": "Script and concept",
+ "Grabación y edición": "Filming and editing",
+ "Adaptado a Instagram, TikTok y Facebook": "Adapted for Instagram, TikTok and Facebook",
+ "promo de 3 reels": "3-reel promo",
+ "5 reels por $260 y 8 reels por $360.": "5 reels for $260 and 8 reels for $360.",
+ "Quiero mis reels": "I want my reels",
+ "Tus redes, optimizadas": "Your social media, optimized",
+ "Para negocios que necesitan publicar con constancia sin encargarse de ello.": "For businesses that need to post consistently without doing it themselves.",
+ "3 diseños y 8 videos al mes": "3 designs and 8 videos per month",
+ "Creación de contenido, publicación y estadísticas": "Content creation, posting and analytics",
+ "3 historias semanales": "3 stories per week",
+ "5 portadas de historias destacadas": "5 story highlight covers",
+ "al mes, plan Impulsador": "per month, Impulsador plan",
+ "La publicidad dirigida no está incluida: $60 al mes.": "Paid ads are not included: $60 per month.",
+ "Quiero gestionar mis redes": "I want help with my social media",
+ "Ver presupuesto en PDF": "View quote (PDF in Spanish)",
+ "Diseño de página web": "Website design",
+ "Para empresas que quieren que las encuentren y les escriban.": "For companies that want to be found and contacted.",
+ "6 secciones: Home, Nosotros, Productos, Servicios, Galería y Contacto": "6 sections: Home, About, Products, Services, Gallery and Contact",
+ "WhatsApp integrado y seguridad SSL": "WhatsApp integration and SSL security",
+ "Metaetiquetas para Google y correos corporativos": "Meta tags for Google and business email accounts",
+ "Primer borrador en 20 días hábiles": "First draft in 20 business days",
+ "Hosting y dominio se compran aparte.": "Hosting and domain are purchased separately.",
+ "Quiero mi página web": "I want my website",
+ "Hola, soy": "Hi, I’m",
+ "Llevo más de 12 años creando marcas, campañas, videos y contenido para empresas y figuras públicas. Haber trabajado en tantas áreas me permite dirigir tu proyecto completo y cuidar cada detalle, desde la primera idea hasta la entrega final.": "I’ve spent more than 12 years creating brands, campaigns, videos and content for companies and public figures. Having worked in so many areas, I can lead your whole project and take care of every detail, from the first idea to final delivery.",
+ "Hice el branding completo de la empresa argentina que creó la parrilla personalizada de Lionel Messi.": "I did the complete branding for the Argentine company that built Lionel Messi’s custom grill.",
+ "Trabajé con el tarotista y astrólogo venezolano, conocido internacionalmente por sus predicciones.": "I worked with the Venezuelan tarot reader and astrologer, known internationally for his predictions.",
+ "Desarrollé la marca, las redes y la web de este restaurante de Nueva York.": "I developed the brand, social media and website for this New York restaurant.",
+ "Fui diseñador senior regional de la marca de telefonía.": "I was regional senior designer for the mobile phone brand.",
+ "También he trabajado con Ron Santa Teresa, Automercado San Diego, Whaaat Estudio y Bauhdesign Agency.": "I’ve also worked with Ron Santa Teresa, Automercado San Diego, Whaaat Estudio and Bauhdesign Agency.",
+ "Así trabajamos,": "How we work,",
+ "en 6 pasos": "in 6 steps",
+ "Tres reuniones por Google Meet y seguimiento por WhatsApp en todo el proceso.": "Three Google Meet calls and WhatsApp follow-up throughout the process.",
+ "Primer encuentro. Conozco tu negocio, tus metas y tu público.": "First meeting. I get to know your business, goals and audience.",
+ "Investigación": "Research",
+ "Reviso tu sector y tu competencia para diferenciarte.": "I review your industry and competitors to set you apart.",
+ "Segundo encuentro. Validamos colores, estilos y dirección.": "Second meeting. We agree on colors, styles and direction.",
+ "Bocetos y guion": "Sketches and script",
+ "Convierto las ideas en diseño o guion orientado a vender.": "I turn the ideas into a design or script made to sell.",
+ "Producción": "Production",
+ "Diseño vectorial, rodaje o edición con detalle técnico.": "Vector design, filming or editing with technical care.",
+ "Entrega": "Delivery",
+ "Tercer encuentro. Presento tu marca aplicada y entrego todo organizado.": "Third meeting. I present your brand in use and deliver everything organized.",
+ "Lo que más": "What people",
+ "me preguntan": "ask me most",
+ "¿Cuánto cuesta?": "How much does it cost?",
+ "Los precios base están en cada servicio. Si tu proyecto es distinto, escríbeme y te doy la inversión exacta antes de empezar.": "Base prices are listed under each service. If your project is different, message me and I’ll give you an exact quote before we start.",
+ "¿Cuánto tiempo toma una identidad visual?": "How long does a visual identity take?",
+ "Unos 15 días hábiles después del briefing. Puede variar según la complejidad del proyecto.": "About 15 business days after the briefing. It can vary with the complexity of the project.",
+ "¿Cómo funcionan los pagos?": "How do payments work?",
+ "Para agendar se paga el 50% de anticipo y el 50% restante al entregar el proyecto. En el servicio de redes, el segundo 50% se paga al terminar la creación del contenido, cuando ya lo hayas revisado. Aceptamos Zelle, Zinli, USDT (TRC20) y transferencia en BBVA Provincial. Por PayPal se suma 5% de comisión. Para pagos en bolívares, consultamos la tasa antes. Los presupuestos son válidos por 15 días.": "You pay 50% upfront to book and the remaining 50% when the project is delivered. For social media, the second 50% is due once the content is finished and you have reviewed it. We accept Zelle, Zinli, USDT (TRC20) and BBVA Provincial bank transfer. PayPal adds a 5% fee. For payments in bolívares, we check the exchange rate first. Quotes are valid for 15 days.",
+ "¿Cuántas propuestas recibo?": "How many proposals do I get?",
+ "Recibes 3 propuestas presentadas en maquetas con aplicaciones reales. Incluye dos modificaciones sencillas; cambios mayores tienen un costo adicional.": "You get 3 proposals shown on mockups with real applications. Two simple revisions are included; larger changes have an additional cost.",
+ "¿El diseño web incluye hosting y dominio?": "Does web design include hosting and domain?",
+ "No. El hosting (donde vive tu web) y el dominio (tu dirección, por ejemplo tumarca.com) se compran aparte. Te oriento en la compra: el hosting ronda los $55 al año y el dominio unos $15 al año.": "No. Hosting (where your site lives) and the domain (your address, for example yourbrand.com) are purchased separately. I’ll guide you through it: hosting is around $55 a year and the domain about $15 a year.",
+ "¿Cómo nos comunicamos durante el proyecto?": "How do we communicate during the project?",
+ "Por WhatsApp y con tres reuniones por Google Meet: briefing, moodboard y presentación final.": "Through WhatsApp and three Google Meet calls: briefing, moodboard and final presentation.",
+ "Hablemos de": "Let’s discuss",
+ "tu proyecto": "your project",
+ "Agenda una asesoría gratuita o escríbeme. Te respondo en menos de 24 horas hábiles.": "Book a free call or message me. I reply in less than 24 business hours.",
+ "Escribir por WhatsApp": "Message me on WhatsApp",
+ "Cargando formulario…": "Loading form…",
+ "Tu información es confidencial. Sin compromisos ni spam.": "Your information is confidential. No commitment and no spam.",
+ "© 2026 Eudomar Designer. Todos los derechos reservados.": "© 2026 Eudomar Designer. All rights reserved.",
+ "Principal": "Main",
+ "Menú móvil": "Mobile menu",
+ "Eudomar Briceño, diseñador gráfico": "Eudomar Briceño, graphic designer",
+ "Experiencia": "Experience",
+ "Sudaderas con la marca Labohierro": "Hoodies with the Labohierro brand",
+ "Caja de envío de Labohierro": "Labohierro shipping crate",
+ "Gorra de Labohierro": "Labohierro cap",
+ "Redes sociales de Labohierro": "Labohierro social media",
+ "Pausar las fotos": "Pause photos",
+ "Reanudar las fotos": "Resume photos",
+ "Pieza gráfica de la marca Bliss con una madre y su bebé": "Bliss brand graphic with a mother and her baby",
+ "Bolso de tela de Bliss": "Bliss tote bag",
+ "Tarjetas de presentación de Bliss": "Bliss business cards",
+ "Camiseta de Bliss": "Bliss T-shirt",
+ "Bolsa para llevar de SBK Gourmet": "SBK Gourmet takeout bag",
+ "Uniformes de SBK Gourmet": "SBK Gourmet uniforms",
+ "Publicidad exterior de SBK Gourmet": "SBK Gourmet outdoor ad",
+ "Pegatinas de SBK Gourmet": "SBK Gourmet stickers",
+ "Envases de champú VAV Natural Hair Line": "VAV Natural Hair Line shampoo bottles",
+ "Línea de productos VAV": "VAV product line",
+ "Etiqueta colgante de VAV": "VAV hang tag",
+ "Exhibidor de VAV en tienda": "VAV store display",
+ "Camiseta amarilla con la marca Josu Rodríguez": "Yellow T-shirt with the Josu Rodríguez brand",
+ "Gorra de Josu Rodríguez": "Josu Rodríguez cap",
+ "Pieza promocional de Josu Rodríguez": "Josu Rodríguez promotional piece",
+ "Afiche de gira de Josu Rodríguez": "Josu Rodríguez tour poster",
+ "Furgoneta rotulada con la marca Renova 360": "Van with Renova 360 branding",
+ "Valla de obra de Renova 360": "Renova 360 construction site hoarding",
+ "Lona publicitaria de Renova 360": "Renova 360 advertising banner",
+ "Historias para redes de Renova 360": "Renova 360 social media stories",
+ "Retrato de Eudomar Briceño": "Portrait of Eudomar Briceño",
+ "Formulario de contacto": "Contact form",
+ "Redes": "Social media",
+ "Modo oscuro": "Dark mode",
+ "Cambiar entre claro y oscuro": "Switch between light and dark",
+ "Hola Eudomar, quiero mi identidad visual": "Hi Eudomar, I want my visual identity",
+ "Hola Eudomar, quiero mis reels": "Hi Eudomar, I want my reels",
+ "Hola Eudomar, quiero gestionar mis redes": "Hi Eudomar, I want help with my social media",
+ "Hola Eudomar, quiero mi pagina web": "Hi Eudomar, I want my website",
+ "Hola Eudomar, quiero cotizar mi proyecto": "Hi Eudomar, I would like a quote for my project",
+ "Hola Eudomar, quiero más información": "Hi Eudomar, I would like more information",
+ "Eudomar Briceño | Branding, producción audiovisual y redes": "Eudomar Briceño | Branding, audiovisual production and social media",
+ "Eudomar Briceño, diseñador gráfico y productor audiovisual con más de 12 años de experiencia. Branding, reels, redes sociales y diseño web en Venezuela y Latinoamérica.": "Eudomar Briceño, graphic designer and audiovisual producer with more than 12 years of experience. Branding, reels, social media and web design in Venezuela and Latin America.",
+ "Cursos de branding, contenido e IA | Eudomar Briceño": "Branding, content and AI courses | Eudomar Briceño",
+ "Modo de prueba: nada se cobra ni se envía.": "Test mode: nothing is charged or sent.",
+ "Aprende a crear, editar y vender mejor": "Learn to create, edit and sell better",
+ "Te enseño en video lo que uso en mi trabajo como diseñador. Empiezas por lo básico y cada módulo abre el siguiente.": "I teach on video what I use in my work as a designer. You start with the basics and each module unlocks the next. Courses are in Spanish.",
+ "Ver los cursos": "See the courses",
+ "Ya soy alumno": "I’m a student",
+ "Video de bienvenida": "Welcome video",
+ "Muy pronto te cuento aquí de qué trata cada curso.": "Soon I’ll tell you here what each course is about.",
+ "Lo que vas a ver": "What you’ll cover",
+ "Muy pronto. Estoy grabando los módulos.": "Coming soon. I’m recording the modules.",
+ "Avísame cuando abra": "Tell me when it opens",
+ "Cómo funciona": "How it works",
+ "Elige tu curso": "Choose your course",
+ "Llenas tus datos y escoges cómo quieres pagar.": "Fill in your details and pick how you want to pay.",
+ "Paga y sube tu comprobante": "Pay and upload your receipt",
+ "Ves los datos de pago y adjuntas la captura. Es obligatoria.": "You see the payment details and attach the screenshot. It is required.",
+ "Recibe tu acceso": "Get your access",
+ "Confirmo tu pago y te llega un código personal al correo.": "I confirm your payment and you get a personal code by email.",
+ "Avanza por módulos": "Move module by module",
+ "Al terminar uno se abre el siguiente, en orden.": "Finishing one opens the next, in order.",
+ "Salir": "Log out",
+ "Cerrar": "Close",
+ "Nombre y apellido": "Full name",
+ "Correo": "Email",
+ "¿Cómo vas a pagar?": "How will you pay?",
+ "Número de referencia del pago": "Payment reference number",
+ "Comprobante de pago (obligatorio)": "Payment receipt (required)",
+ "Captura de pantalla o PDF, hasta 5 MB. Solo la ve Eudomar.": "Screenshot or PDF, up to 5 MB. Only Eudomar sees it.",
+ "Enviar comprobante": "Send receipt",
+ "Enviando…": "Sending…",
+ "Recibí tu comprobante": "I got your receipt",
+ "Voy a confirmar que el pago llegó. Cuando esté listo, tu código de acceso te llegará al correo que escribiste. Revisa también la carpeta de spam.": "I’ll confirm the payment arrived. Once it’s ready, your access code will be sent to the email you entered. Check your spam folder too.",
+ "Entra a tu curso": "Enter your course",
+ "Código de acceso": "Access code",
+ "Es el código que te llegó por correo al confirmar tu pago.": "It’s the code you got by email when your payment was confirmed.",
+ "Entrar": "Enter",
+ "Inscribirme": "Enroll",
+ "Primero termina el módulo anterior.": "Finish the previous module first.",
+ "Módulo terminado": "Module finished",
+ "Terminé este módulo": "I finished this module",
+ "Podrás marcarlo en": "You can mark it in",
+ "Este video estará disponible muy pronto.": "This video will be available soon.",
+ "Revisa el correo.": "Check the email.",
+ "Faltan datos por completar.": "Some details are missing.",
+ "Elige un método de pago.": "Choose a payment method.",
+ "Sube el comprobante en JPG, PNG, WEBP o PDF.": "Upload the receipt as JPG, PNG, WEBP or PDF.",
+ "El archivo pesa más de 5 MB.": "The file is larger than 5 MB.",
+ "Ya tengo un pago tuyo por confirmar para este curso.": "I already have a payment from you to confirm for this course.",
+ "Ya tienes acceso a este curso. Entra con tu código.": "You already have access to this course. Enter with your code.",
+ "El correo o el código no coinciden.": "The email or code doesn’t match.",
+ "Demasiados intentos. Prueba en 15 minutos.": "Too many attempts. Try again in 15 minutes.",
+ "Este curso todavía no está abierto.": "This course isn’t open yet.",
+ "Termina de ver el módulo antes de continuar.": "Finish watching the module before moving on.",
+ "No pude conectar. Revisa tu internet e intenta otra vez.": "I couldn’t connect. Check your internet and try again.",
+ "Qué es una marca y qué no": "What a brand is and isn’t",
+ "Investigación: negocio, público y competencia": "Research: business, audience and competitors",
+ "Concepto y moodboard": "Concept and moodboard",
+ "Diseño del logotipo": "Logo design",
+ "Color, tipografía y aplicaciones": "Color, typography and applications",
+ "Manual de marca y entrega al cliente": "Brand guidelines and client delivery",
+ "Ideas y guion para vender": "Ideas and scripts that sell",
+ "Grabar bien con el teléfono": "Filming well with your phone",
+ "CapCut desde cero: primeros cortes": "CapCut from scratch: first cuts",
+ "Subtítulos, música y ritmo": "Subtitles, music and rhythm",
+ "Efectos, transiciones y color": "Effects, transitions and color",
+ "Exportar, publicar y medir": "Export, publish and measure",
+ "Qué puede hacer la IA por tu negocio": "What AI can do for your business",
+ "Cómo pedirle bien las cosas: prompts": "How to ask well: prompts",
+ "Textos, propuestas y atención al cliente": "Copy, proposals and customer service",
+ "Imágenes y diseño con IA": "Images and design with AI",
+ "Video y voz con IA": "Video and voice with AI",
+ "Tu rutina semanal con IA": "Your weekly routine with AI",
+ "Entra de una vez": "Get in right away",
+ "Recibes un código personal en pantalla y en tu correo.": "You get a personal code on screen and by email.",
+ "Tu curso ya está activo. Este es tu código personal, también te llegará al correo:": "Your course is active. This is your personal code; you’ll also get it by email:",
+ "Entrar al curso": "Enter the course",
+ "Si el pago no llega a la cuenta, el acceso se desactiva.": "If the payment doesn’t arrive, access is turned off.",
+ "Es el código que te llegó por correo al enviar tu pago.": "It’s the code you got by email when you sent your payment.",
+ "Hola Eudomar, avísame cuando abra el curso Branding desde cero": "Hi Eudomar, let me know when this course opens: Branding from scratch",
+ "Hola Eudomar, avísame cuando abra el curso Contenido con CapCut": "Hi Eudomar, let me know when this course opens: Content with CapCut",
+ "Hola Eudomar, avísame cuando abra el curso IA para negocios": "Hi Eudomar, let me know when this course opens: AI for business"
+};
+const T=t=>document.documentElement.lang==='en'?INGLES[t]||t:t;
+{
+  const raiz=document.documentElement,boton=document.querySelector('.idioma'),cambios=[],limpio=t=>t.trim().replace(/\s+/g,' ');
+  const anotar=(t,poner)=>{if(INGLES[t])cambios.push(()=>poner(T(t)))};
+  const rec=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  while(rec.nextNode()){const n=rec.currentNode,o=n.data;if(n.parentNode.closest('script'))continue;
+    anotar(limpio(o),t=>{n.data=o.match(/^\s*/)[0]+t+o.match(/\s*$/)[0]})}
+  for(const a of ['alt','title','aria-label'])document.querySelectorAll('['+a+']').forEach(e=>anotar(e.getAttribute(a),t=>e.setAttribute(a,t)));
+  document.querySelectorAll('a[href*="?text="]').forEach(e=>{const [u,m]=e.href.split('?text=');anotar(decodeURIComponent(m),t=>{e.href=u+'?text='+encodeURIComponent(t)})});
+  const des=document.querySelector('meta[name=description]');
+  anotar(document.title,t=>{document.title=t});anotar(des.content,t=>{des.content=t});
+  const poner=l=>{raiz.lang=l;cambios.forEach(f=>f());boton.setAttribute('aria-label',l==='en'?'Cambiar a español':'Switch to English');
+    document.querySelectorAll('.pausa').forEach(b=>b.setAttribute('aria-label',T(b.classList.contains('parado')?'Reanudar las fotos':'Pausar las fotos')))};
+  let inicio=new URLSearchParams(location.search).get('lang');
+  if(!inicio)try{inicio=localStorage.getItem('idioma')}catch(e){}
+  if(inicio==='en')poner('en');
+  boton.addEventListener('click',()=>{const l=raiz.lang==='en'?'es':'en';poner(l);try{localStorage.setItem('idioma',l)}catch(e){}});
+}
+
+/* Modo claro / oscuro: se recuerda en cada visita */
+{
+  const raiz=document.documentElement,boton=document.querySelector('.modo'),tema=document.querySelector('meta[name=theme-color]');
+  const marcar=()=>{const o=raiz.classList.contains('oscuro');boton.setAttribute('aria-checked',o);tema.content=o?'#1F1F21':'#EE4E1F'};
+  const cambiar=()=>{raiz.classList.toggle('oscuro');marcar()};
+  marcar();
+  boton.addEventListener('click',()=>{
+    try{localStorage.setItem('modo',raiz.classList.contains('oscuro')?'claro':'oscuro')}catch(e){}
+    if(quieto)return cambiar();
+    if(!document.startViewTransition){
+      raiz.classList.add('fundido');cambiar();setTimeout(()=>raiz.classList.remove('fundido'),600);return;
+    }
+    const b=boton.getBoundingClientRect(),x=b.left+b.width/2,y=b.top+b.height/2;
+    const radio=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(cambiar).ready.then(()=>{
+      raiz.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${radio}px at ${x}px ${y}px)`]},
+        {duration:800,easing:'cubic-bezier(.6,0,.2,1)',pseudoElement:'::view-transition-new(root)'});
+    }).catch(()=>{});
+  });
+}
+
+/* ===== CURSOS: lo único que hay que cambiar está aquí =====
+   VIDEO_BIENVENIDA: pega el enlace de tu video (Drive o YouTube).
+   SERVIDOR: dirección de la aplicación web de Google (termina en /exec).
+   Precios, videos de cada módulo y datos de pago se escriben en tu hoja de Google. */
+const VIDEO_BIENVENIDA='';
+const SERVIDOR='https://script.google.com/macros/s/AKfycbxqH06rS38NTtDgBRFhSWZsCaZccnQZwR01sd4jlgzGXSyyOhvhSg2rUToD0aZQv6qEgQ/exec';
+
+const CURSOS=[{"id": "branding", "nombre": "Branding desde cero", "modulos": ["Qué es una marca y qué no", "Investigación: negocio, público y competencia", "Concepto y moodboard", "Diseño del logotipo", "Color, tipografía y aplicaciones", "Manual de marca y entrega al cliente"]}, {"id": "contenido", "nombre": "Contenido con CapCut", "modulos": ["Ideas y guion para vender", "Grabar bien con el teléfono", "CapCut desde cero: primeros cortes", "Subtítulos, música y ritmo", "Efectos, transiciones y color", "Exportar, publicar y medir"]}, {"id": "ia", "nombre": "IA para negocios", "modulos": ["Qué puede hacer la IA por tu negocio", "Cómo pedirle bien las cosas: prompts", "Textos, propuestas y atención al cliente", "Imágenes y diseño con IA", "Video y voz con IA", "Tu rutina semanal con IA"]}];
+{
+  const $=s=>document.querySelector(s),prueba=new URLSearchParams(location.search).has('prueba');
+  const ERRORES={correo:'Revisa el correo.',datos:'Faltan datos por completar.',metodo:'Elige un método de pago.',comprobante:'Sube el comprobante en JPG, PNG, WEBP o PDF.',peso:'El archivo pesa más de 5 MB.',yapendiente:'Ya tengo un pago tuyo por confirmar para este curso.',yaaprobado:'Ya tienes acceso a este curso. Entra con tu código.',acceso:'El correo o el código no coinciden.',espera:'Demasiados intentos. Prueba en 15 minutos.',cerrado:'Este curso todavía no está abierto.',faltatiempo:'Termina de ver el módulo antes de continuar.',bloqueado:'Primero termina el módulo anterior.'};
+  const incrustar=v=>{
+    let m=/drive\.google\.com\/(?:file\/d\/|open\?id=)([\w-]{20,})/.exec(v);if(m)return 'https://drive.google.com/file/d/'+m[1]+'/preview';
+    m=/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/.exec(v);return m?'https://www.youtube-nocookie.com/embed/'+m[1]+'?rel=0':'';
+  };
+  const marco=(caja,enlace,titulo)=>{const u=incrustar(enlace||'');if(!u)return false;const f=document.createElement('iframe');f.src=u;f.title=titulo;f.allow='autoplay; fullscreen; encrypted-media';f.allowFullscreen=true;caja.replaceChildren(f);return true};
+  marco($('#intro'),VIDEO_BIENVENIDA,'Video de bienvenida');
+
+  /* Servidor simulado, solo para probar con cursos.html?prueba */
+  const falso=(()=>{const av={};let curso='branding';
+    const aula=()=>{let ab=true;return{nombre:'Alumno de prueba',curso,modulos:CURSOS.find(c=>c.id===curso).modulos.map((t,i)=>{const v=av[i+1]||{},o={n:i+1,titulo:t,estado:v.f?'terminado':ab?'abierto':'bloqueado'};if(ab){o.video='prueba';o.falta=v.i&&!v.f?Math.max(0,Math.ceil((v.i+5000-Date.now())/1000)):null}ab=ab&&!!v.f;return o})}};
+    return async(a,d)=>{await new Promise(r=>setTimeout(r,250));
+      if(a==='catalogo')return CURSOS.map(c=>({id:c.id,precio:99,abierto:true}));
+      if(a==='metodos')return ['Pago móvil','Binance (USDT)'].map(m=>({metodo:m,datos:'Aquí aparecerán tus datos de '+m+'.\n(Ejemplo, no pagar)'}));
+      if(a==='inscribir'){curso=d.curso;return{estado:'Automático',codigo:'PRUEBA1234'}}
+      if(a==='empezar')(av[d.modulo]=av[d.modulo]||{}).i??=Date.now();
+      if(a==='terminar')av[d.modulo].f=1;
+      return aula()}})();
+  const pedir=async(accion,datos={})=>{
+    if(prueba)return falso(accion,datos);
+    const r=await(await fetch(SERVIDOR,{method:'POST',body:JSON.stringify({accion,...datos})})).json();
+    if(!r.ok)throw{codigo:r.error};return r.datos;
+  };
+  const decir=(caja,e)=>{caja.textContent=T(ERRORES[e&&e.codigo]||'No pude conectar. Revisa tu internet e intenta otra vez.')};
+  if(prueba)$('.prueba').hidden=false;
+
+  /* Ventanas */
+  document.querySelectorAll('.cerrar').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+  document.querySelectorAll('[data-abre]').forEach(b=>{if(!SERVIDOR&&!prueba)b.hidden=true;b.onclick=()=>$('#'+b.dataset.abre).showModal()});
+
+  /* Precio y botón de cada curso */
+  let elegido=null,metodos=[];
+  const pintarCompra=(caja,c)=>{
+    caja.replaceChildren();
+    const p=document.createElement('p'),s=document.createElement('small'),b=document.createElement('button');
+    p.className='precio';p.append('$'+c.precio);s.textContent=T('pago único');s.dataset.t='pago único';p.append(s);
+    b.className='boton';b.type='button';b.style.cssText='font-family:inherit;cursor:pointer';b.textContent=T('Inscribirme');b.dataset.t='Inscribirme';b.onclick=()=>inscribir(c);
+    caja.append(p,b);
+  };
+  if(SERVIDOR||prueba)pedir('catalogo').then(l=>l.forEach(c=>{const caja=document.querySelector('[data-curso="'+c.id+'"]');if(caja&&c.abierto)pintarCompra(caja,c)})).catch(()=>{});
+
+  const f=$('#f-pago'),err=f.querySelector('.error'),enviar=f.querySelector('.boton');
+  const tituloPago=()=>{if(!elegido)return;$('#ins-t').textContent=T(CURSOS.find(c=>c.id===elegido.id).nombre);$('#ins-precio').textContent='$'+elegido.precio+' '+T('pago único')};
+  const inscribir=async c=>{
+    elegido=c;err.textContent='';f.hidden=false;$('#ins-listo').hidden=true;$('#datos').hidden=true;tituloPago();$('#metodos').replaceChildren();$('#inscripcion').showModal();
+    try{
+      metodos=await pedir('metodos',{curso:c.id});if(elegido!==c)return;
+      metodos.forEach(m=>{const l=document.createElement('label'),i=document.createElement('input');i.type='radio';i.name='metodo';i.value=m.metodo;i.required=true;i.onchange=()=>{$('#datos').textContent=m.datos;$('#datos').hidden=false};l.append(i,m.metodo);$('#metodos').append(l)});
+    }catch(e){decir(err,e)}
+  };
+  const leer=a=>new Promise((si,no)=>{const l=new FileReader();l.onload=()=>si(l.result.split(',')[1]);l.onerror=no;l.readAsDataURL(a)});
+  f.onsubmit=async e=>{
+    e.preventDefault();err.textContent='';
+    const d=Object.fromEntries(new FormData(f)),a=d.archivo;
+    if(!d.metodo)return decir(err,{codigo:'metodo'});
+    if(a.size>5e6)return decir(err,{codigo:'peso'});
+    if(!/^(image\/(jpeg|png|webp)|application\/pdf)$/.test(a.type))return decir(err,{codigo:'comprobante'});
+    enviar.disabled=true;enviar.textContent=T('Enviando…');
+    try{
+      const r=await pedir('inscribir',{...d,curso:elegido.id,archivo:{tipo:a.type,base64:await leer(a)}});
+      f.reset();f.hidden=true;$('#ins-listo').hidden=false;$('#ins-auto').hidden=!r.codigo;$('#ins-espera').hidden=!!r.codigo;$('#ins-codigo').textContent=r.codigo||'';
+      $('#ins-entrar').onclick=()=>{$('#inscripcion').close();$('#e-correo').value=d.correo;$('#e-codigo').value=r.codigo;$('#ingreso').showModal();$('#f-ingreso').requestSubmit()};
+    }
+    catch(x){decir(err,x)}
+    enviar.disabled=false;enviar.textContent=T('Enviar comprobante');
+  };
+
+  /* Aula: cada módulo se abre al terminar el anterior */
+  const CANDADO='<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',CHECK='<path d="M5 12.5l4.5 4.5L19 7.5"/>',PLAY='<path d="M8 5.5v13l10-6.5z"/>';
+  let llave=null,aula=null,actual=0,reloj=0,puesto=0;
+  const pintarAula=()=>{
+    if(!aula)return;clearInterval(reloj);
+    $('#venta').hidden=true;$('#aula').hidden=false;$('#aula-curso').textContent=T(CURSOS.find(c=>c.id===aula.curso).nombre);
+    const m=aula.modulos.find(x=>x.n===actual);
+    $('#lecciones').replaceChildren(...aula.modulos.map(x=>{
+      const li=document.createElement('li'),b=document.createElement('button'),n=document.createElement('b'),t=document.createElement('span');
+      b.type='button';n.textContent=x.n;t.textContent=T(x.titulo);b.append(n,t);b.insertAdjacentHTML('beforeend','<svg viewBox="0 0 24 24" aria-hidden="true">'+(x.estado==='bloqueado'?CANDADO:x.estado==='terminado'?CHECK:PLAY)+'</svg>');
+      b.disabled=x.estado==='bloqueado';if(b.disabled)b.title=T('Primero termina el módulo anterior.');if(x===m)b.setAttribute('aria-current','true');
+      b.onclick=()=>abrir(x.n);li.append(b);return li}));
+    $('#leccion').textContent=m.n+'. '+T(m.titulo);
+    if(puesto!==m.n){puesto=m.n;$('#reproductor').replaceChildren();if(m.video)marco($('#reproductor'),m.video,m.titulo)}
+    const b=$('#listo'),ay=$('#aula-ayuda'),fin=Date.now()+(m.falta||0)*1000;
+    b.hidden=!m.video;ay.textContent=m.video?'':T('Este video estará disponible muy pronto.');
+    const tic=()=>{const s=Math.max(0,Math.ceil((fin-Date.now())/1000));
+      if(m.estado==='terminado'){b.disabled=true;b.textContent=T('Módulo terminado')}
+      else{b.disabled=s>0;b.textContent=T('Terminé este módulo');ay.textContent=s?T('Podrás marcarlo en')+' '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):''}
+      if(!s)clearInterval(reloj)};
+    if(m.video){tic();if(m.falta)reloj=setInterval(tic,500)}
+  };
+  const abrir=async n=>{
+    actual=n;$('#aula-error').textContent='';const m=aula.modulos.find(x=>x.n===n);
+    if(m.video&&m.estado!=='terminado')try{aula=await pedir('empezar',{...llave,modulo:n})}catch(e){decir($('#aula-error'),e)}
+    pintarAula();
+  };
+  $('#listo').onclick=async()=>{
+    $('#listo').disabled=true;$('#aula-error').textContent='';
+    try{aula=await pedir('terminar',{...llave,modulo:actual});const s=aula.modulos.find(x=>x.n===actual+1);if(s)await abrir(s.n);else pintarAula()}
+    catch(e){pintarAula();decir($('#aula-error'),e)}
+  };
+  $('#f-ingreso').onsubmit=async e=>{
+    e.preventDefault();const g=e.target,er=g.querySelector('.error'),b=g.querySelector('.boton');er.textContent='';b.disabled=true;
+    try{llave=Object.fromEntries(new FormData(g));aula=await pedir('entrar',llave);$('#ingreso').close();g.reset();puesto=0;await abrir((aula.modulos.find(x=>x.estado==='abierto')||aula.modulos[0]).n);scrollTo(0,0)}
+    catch(x){decir(er,x)}
+    b.disabled=false;
+  };
+  $('#salir').onclick=()=>{llave=aula=null;clearInterval(reloj);$('#reproductor').replaceChildren();$('#aula').hidden=true;$('#venta').hidden=false};
+  new MutationObserver(()=>{document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T(e.dataset.t));tituloPago();pintarAula()}).observe(document.documentElement,{attributeFilter:['lang']});
+}
+</script>
+</body>
+</html>
